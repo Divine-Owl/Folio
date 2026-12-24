@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shared Component Sheet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-vitality': '#2FB858',
+        'emerald-mid': '#62D46E',
+        'emerald-sage': '#B8D98C',
+        'emerald-mist': '#D8E2D8',
+        'emerald-deep': '#005320',
+        'solar-amber': '#FF7614',
+        'solar-glow': '#FFAC52',
+        'pearl-blue-mist': '#C7D4DF',
+        'pearl-warm-mist': '#E8E6E3',
+        'solar-deep': '#783200',
+        'rose-magenta': '#FF2E78',
+        'rose-mid': '#FF70A2',
+        'rose-mist': '#FFC2D6',
+        'rose-deep': '#90003D',
+        'volt': '#E2F51B',
+        'on-volt': '#1A1D00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-canvas': '#EFEEEC',
+        'light-surface': '#FFFFFF',
+        'light-surface-recessed': '#F6F5F3',
+        'light-on-surface': '#18181A',
+        'light-on-surface-secondary': '#6C6C72',
+        'light-on-surface-muted': '#9A9AA1',
+        'light-primary': '#18181A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4E2E4',
+        'light-on-primary-container': '#18181A',
+        'light-secondary': '#006E2C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E2D8',
+        'light-on-secondary-container': '#003914',
+        'light-tertiary': '#9D4400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-outline': '#9A9AA1',
+        'light-outline-variant': '#E4E2E4',
+        'dark-canvas': '#0D0E11',
+        'dark-surface': '#16171B',
+        'dark-surface-recessed': '#1E2025',
+        'dark-on-surface': '#F2F2F4',
+        'dark-on-surface-secondary': '#9B9CA3',
+        'dark-on-surface-muted': '#65666D',
+        'dark-primary': '#F2F2F4',
+        'dark-on-primary': '#0D0E11',
+        'dark-primary-container': '#303032',
+        'dark-on-primary-container': '#F2F2F4',
+        'dark-secondary': '#5DDF7A',
+        'dark-on-secondary': '#002108',
+        'dark-secondary-container': '#003914',
+        'dark-on-secondary-container': '#C6FFC7',
+        'dark-tertiary': '#FFB690',
+        'dark-on-tertiary': '#331100',
+        'dark-outline': '#65666D',
+        'dark-outline-variant': '#303032',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'tile': '16px',
+        'tile-lg': '18px',
+        'pane': '26px',
+        'pane-lg': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'bento-gap': '16px',
+        'bento-gap-lg': '20px',
+        'card-pad': '24px',
+        'sheet-pad': '32px',
+        'section-gap': '40px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'kpi': ['"Doto"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '300' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '300' }],
+        'kpi-xl': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'kpi-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.7px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-prose': ['15.5px', { lineHeight: '26.6px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'pill-hover': '140ms',
+        'pane-enter': '280ms',
+        'modal-exit': '180ms',
+        'mcp-pulse': '2400ms',
+      },
+      transitionDelay: {
+        'pill-hover': '0ms',
+        'pane-enter': '0ms',
+        'modal-exit': '0ms',
+        'mcp-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'pill-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'pane-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'modal-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'mcp-pulse': 'cubic-bezier(0.4, 0, 0.6, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    .frosted-pill {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+  </style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body antialiased p-card-pad">
+  <div class="w-full max-w-[1392px] mx-auto flex flex-col gap-bento-gap">
+
+    <!-- 1. Sync Status Pill Variants Strip -->
+    <section class="bg-light-surface rounded-pane p-card-pad shadow-[0_10px_32px_rgba(18,18,20,0.04)] border border-light-surface/80 flex items-center justify-between gap-bento-gap">
+      <div class="flex flex-col gap-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary uppercase tracking-wider">Sync Status Pills</span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Top Chrome States</span>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-sm">
+        <button type="button" class="frosted-pill inline-flex items-center gap-sm rounded-pill border border-light-outline-variant/60 px-bento-gap py-sm shadow-sm">
+          <span class="w-2 h-2 rounded-pill bg-emerald-vitality"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Synced</span>
+        </button>
+
+        <button type="button" class="frosted-pill inline-flex items-center gap-sm rounded-pill border border-emerald-vitality/40 px-bento-gap py-sm shadow-sm">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-deep stroke-[1.5]"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-secondary-container">Syncing</span>
+        </button>
+
+        <button type="button" class="frosted-pill inline-flex items-center gap-sm rounded-pill border border-light-outline-variant/60 px-bento-gap py-sm shadow-sm">
+          <span class="w-2 h-2 rounded-pill bg-light-on-surface-muted"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-secondary">Offline · 3 queued</span>
+        </button>
+
+        <button type="button" class="frosted-pill inline-flex items-center gap-sm rounded-pill border border-solar-amber/40 bg-solar-glow/15 px-bento-gap py-sm shadow-sm">
+          <span class="w-2 h-2 rounded-pill bg-solar-amber"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-solar-deep">Conflict · 1</span>
+        </button>
+
+        <button type="button" class="frosted-pill inline-flex items-center gap-sm rounded-pill border border-rose-magenta/40 bg-rose-mist/40 px-bento-gap py-sm shadow-sm">
+          <span class="w-2 h-2 rounded-pill bg-rose-magenta"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-rose-deep">Auth Expired</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. Inline [[Wiki-link]] Autocomplete, 3. Right-click Context Menu, 4. Bottom-right Toast -->
+    <div class="grid grid-cols-3 gap-bento-gap items-start">
+
+      <!-- Inline [[Wiki-link]] Autocomplete Frosted Popover -->
+      <section class="flex flex-col gap-sm">
+        <div class="bg-light-surface rounded-tile-lg px-bento-gap py-sm shadow-sm border border-light-surface/80 flex items-center gap-xs">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-secondary">Review milestone in</span>
+          <span data-design-text-token="code-md" class="font-code text-code-md rounded-md bg-light-surface-recessed px-xs py-0.5 text-light-on-surface">[[Lau</span>
+        </div>
+
+        <div class="frosted-pill rounded-pane p-sm shadow-[0_18px_42px_rgba(18,18,20,0.08)] border border-light-surface/90 flex flex-col gap-xs">
+          <div class="px-sm py-xs flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary">Link to Note</span>
+            <span data-design-text-token="label-sm" class="font-code text-label-sm text-light-on-surface-secondary">↑↓ · Enter</span>
+          </div>
+
+          <button type="button" class="w-full flex items-center justify-between rounded-pill bg-light-primary text-light-on-primary px-md py-xs text-left">
+            <span class="inline-flex items-center gap-sm">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Launch Plan</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-75">Projects/</span>
+          </button>
+
+          <button type="button" class="w-full flex items-center justify-between rounded-pill px-md py-xs text-left text-light-on-surface hover:bg-light-surface-recessed">
+            <span class="inline-flex items-center gap-sm">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-light-on-surface-secondary stroke-[1.5]"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Launch Checklist</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary">Projects/</span>
+          </button>
+
+          <button type="button" class="w-full flex items-center justify-between rounded-pill px-md py-xs text-left text-light-on-surface hover:bg-light-surface-recessed">
+            <span class="inline-flex items-center gap-sm">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-light-on-surface-secondary stroke-[1.5]"></i>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Launch Retrospective</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary">Archive/</span>
+          </button>
+
+          <div class="h-px bg-light-outline-variant/60 my-xs"></div>
+
+          <button type="button" class="w-full flex items-center gap-sm rounded-pill px-md py-xs text-left text-emerald-deep hover:bg-emerald-mist/40">
+            <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[1.5]"></i>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Create &#34;Lau&#34;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Right-click Context Menu -->
+      <section class="frosted-pill rounded-pane p-sm shadow-[0_18px_42px_rgba(18,18,20,0.08)] border border-light-surface/90 flex flex-col gap-xs">
+        <button type="button" class="w-full flex items-center justify-between rounded-pill px-md py-xs text-left text-light-on-surface hover:bg-light-surface-recessed">
+          <span class="inline-flex items-center gap-sm">
+            <i data-lucide="columns-2" class="w-4 h-4 text-light-on-surface-secondary stroke-[1.5]"></i>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Open in Split Pane</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-code text-label-sm text-light-on-surface-secondary">Ctrl+\</span>
+        </button>
+
+        <button type="button" class="w-full flex items-center justify-between rounded-pill px-md py-xs text-left text-light-on-surface hover:bg-light-surface-recessed">
+          <span class="inline-flex items-center gap-sm">
+            <i data-lucide="pencil" class="w-4 h-4 text-light-on-surface-secondary stroke-[1.5]"></i>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Rename &amp; Update Links</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-code text-label-sm text-light-on-surface-secondary">F2</span>
+        </button>
+
+        <button type="button" class="w-full flex items-center gap-sm rounded-pill px-md py-xs text-left text-light-on-surface hover:bg-light-surface-recessed">
+          <i data-lucide="copy" class="w-4 h-4 text-light-on-surface-secondary stroke-[1.5]"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Duplicate Note</span>
+        </button>
+
+        <button type="button" class="w-full flex items-center gap-sm rounded-pill px-md py-xs text-left text-light-on-surface hover:bg-light-surface-recessed">
+          <i data-lucide="history" class="w-4 h-4 text-light-on-surface-secondary stroke-[1.5]"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">View History</span>
+        </button>
+
+        <button type="button" class="w-full flex items-center gap-sm rounded-pill px-md py-xs text-left text-light-on-surface hover:bg-light-surface-recessed">
+          <i data-lucide="folder-input" class="w-4 h-4 text-light-on-surface-secondary stroke-[1.5]"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Move to Folder</span>
+        </button>
+
+        <div class="h-px bg-light-outline-variant/60 my-xs"></div>
+
+        <button type="button" class="w-full flex items-center gap-sm rounded-pill px-md py-xs text-left text-rose-deep hover:bg-rose-mist/40">
+          <i data-lucide="trash-2" class="w-4 h-4 stroke-[1.5]"></i>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Move to Trash</span>
+        </button>
+      </section>
+
+      <!-- Bottom-right Toast Notification -->
+      <section class="flex flex-col justify-end h-full items-end gap-bento-gap">
+        <div class="frosted-pill rounded-pill px-bento-gap py-sm shadow-[0_14px_36px_rgba(18,18,20,0.09)] border border-light-surface/90 inline-flex items-center gap-md">
+          <span class="w-6 h-6 rounded-pill bg-emerald-mist flex items-center justify-center text-emerald-deep shrink-0">
+            <i data-lucide="check" class="w-3.5 h-3.5 stroke-[1.75]"></i>
+          </span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Renamed &amp; updated 6 links</span>
+          <button type="button" class="rounded-pill bg-light-primary text-light-on-primary px-md py-xs hover:opacity-90">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Undo</span>
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+
+</body></html>

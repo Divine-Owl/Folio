@@ -1,0 +1,41 @@
+Build a local-first, modern Obsidian-class Markdown knowledge app for Desktop/Windows using **React + TypeScript + Vite + Tailwind CSS + CodeMirror 6**.
+### 1. CRITICAL ARCHITECTURE RULES
+- **Do NOT use Firebase, Firestore, or any cloud database.** Keep all notes **local-first in IndexedDB using Dexie.js**.
+- Put all non-UI logic inside modular TypeScript files under `src/core/` (`types.ts`, `db.ts`, `parser.ts`, `seed.ts`, `vaultService.ts`) with clean interfaces so we can export and connect cloud sync + a local MCP companion later.
+- Use `lucide-react` for crisp thin-stroke (`1.5px`) icons.
+- Load Google Fonts in `index.html`: **Inter** (300–600), **Doto** (400–700, signature dot-matrix pixel numerals for big KPI counters), and **JetBrains Mono** (400–500).
+### 2. DESIGN SYSTEM ("Luminous Calm Bento")
+Implement both **Light Mode (default)** and **Dark Mode** via CSS variables and a theme toggle:
+- **Light Mode:** Canvas `#EFEEEC` (warm alabaster), Floating Panes `#FFFFFF` with `24px–26px` rounded corners, subtle inner highlight `1px solid rgba(255,255,255,0.8)`, ultra-soft shadow `0 10px 32px rgba(18,18,20,0.04)`, Recessed Surface `#F6F5F3`, Frosted Glass Pill `rgba(255,255,255,0.76)` with `backdrop-filter: blur(22px)`, Primary Ink `#18181A`, Secondary `#6C6C72`, Muted `#9A9AA1`.
+- **Dark Mode:** Canvas `#0D0E11`, Floating Panes `#16171B` with `1px solid rgba(255,255,255,0.06)`, Recessed `#1E2025`, Frosted Pill `rgba(28,30,36,0.72)`, Primary Ink `#F2F2F4`, Secondary `#9B9CA3`, Muted `#65666D`.
+- **Signature Functional Gradients (ONLY on hero/status/pulse/action cards—NEVER behind long-form Markdown prose!):**
+  - *Emerald Vitality* (Synced / Health / Progress): mesh `#2FB858 → #62D46E → #B8D98C → #D8E2D8`
+  - *Solar Amber Mist* (Daily Focus / Streak / Pending): glow `#FF7614 → #FFAC52 → #C7D4DF → #E8E6E3`
+  - *Rose-Magenta Pulse* (Local MCP Live Bridge / Active Agents): radial `#FF2E78 → #FF70A2 → #FFC2D6` with subtle concentric ripple rings and an acid-volt `#E2F51B` live dot.
+  - *Micro Volt Highlight:* `#E2F51B` used sparingly for live dots, active indicators, and graph selection rings.
+- **No harsh 1px grid borders!** Separate floating panes using `14px–16px` canvas gaps, tonal contrast, and soft shadows. Use pill shapes (`rounded-full`) for buttons, tabs, badges, search bars, and status pills.
+### 3. DATA MODEL (`src/core/db.ts` via Dexie.js)
+Create tables:
+- `notes`: `id`, `path` (unique, e.g. `"Projects/Alpha/Launch Plan.md"`), `title`, `content` (raw Markdown incl. YAML frontmatter), `contentHash` (SHA-256), `frontmatter` (parsed object), `tags` (`string[]`), `links` (`string[]`), `wordCount`, `pinned`, `trashed`, `deletedAt`, `createdAt`, `updatedAt`.
+- `snapshots`: `id`, `noteId`, `notePath`, `content`, `reason` (`auto` | `pre-mcp` | `conflict`), `createdAt`.
+- `syncState`: `path` (PK), `remoteId`, `remoteRev`, `lastSyncedHash`, `baseContent`, `status` (`synced` | `pending_push` | `conflict`).
+- `meta`: `key`, `value` (stores `drivePageToken`, `deviceId`, `theme`, `lastSyncedAt`, etc.).
+- `mcpLogs`: `id`, `timestamp`, `agentName`, `tool`, `targetPath`, `status` (`applied` | `pending` | `rejected`), `reason`, `originalContent`, `proposedContent`.
+Seed **6 realistic interconnected sample notes** (under `Projects/Alpha/`, `Daily/`, `Knowledge/`, `Meetings/`, `Private/`, `Templates/`) demonstrating YAML frontmatter, `[[wiki-links]]`, nested `#tags`, interactive tasks `- [ ]` with due dates, a callout block, fenced code block, and a table. Also seed 3 sample `mcpLogs` (1 `pending` edit so the review UX is immediately visible).
+### 4. SCREENS & CORE FEATURES TO BUILD IN THIS STEP
+1. **Persistent Floating Desktop Shell (`1440×900` optimized):**
+   - Slim Top Chrome Strip: vault dropdown pill, sidebar toggle, back/forward history, pill-shaped multi-tabs with close `×` and dirty dot + `+` new tab + Split Pane toggle, right Quick Switcher pill (`Ctrl+O`), Sync status pill, Inspector toggle, theme toggle, Settings icon.
+   - Collapsible Left Sidebar (`Files` default + quick nav pills for `Home`, `Search`, `Daily`, `Tasks`, `DB`, `Graph`): action buttons (`+ Note`, `+ Folder`, Sort, Collapse All), Bookmarks/Pinned, nested collapsible File Tree with drag-and-drop move into folders, right-click Context Menu (New Tab, Open Split, Rename `F2`, Pin, Copy `[[link]]`, Move to Trash), and hierarchical Tags tree with counts.
+   - Bottom Status Bar: breadcrumb path, word count, reading time, `Live | Source | Read` toggle (`Ctrl+E`), Focus Mode toggle.
+2. **D0 — Vault Home / Pulse Dashboard (Default Landing or Nav Tab):**
+   - Editorial greeting + 3 dot-matrix (`Doto`) KPI counters (Total Notes, Linked Today, Pending Edits) + centered frosted floating streak pill + dotted 30-day activity timeline.
+   - Asymmetric bento grid: Emerald **Vault Health** card (dot-matrix sync score + mini bar sparkline), Solar Amber **Daily Focus** card (today's date in `Doto` + 3 interactive tasks), White **Import / Existing Vault** card (stacked paper-sheet graphic + circular `+` button), Rose-Magenta **Local MCP Bridge** card (concentric ripple rings + volt dot + agents badge).
+   - Bottom row: Recent Notes cards, Open Tasks count card, Google Drive Sync card.
+3. **D1 & D2 — CodeMirror 6 Editor + Split Pane + Right Inspector:**
+   - Editable H1 title above a collapsible **Properties Panel** (bidirectional sync with raw YAML frontmatter — add/edit/remove `text`, `number`, `date`, `boolean`, `tags`, `select` fields).
+   - **CodeMirror 6** editor styled cleanly with comfortable reading width (`max-w-[740px]`): Live Preview decorations (headings, bold/italic/strikethrough, inline code, `[[wiki-links]]` clickable to navigate or create new notes, `#tags`, interactive checkboxes toggling `- [ ]` ↔ `- [x]`), Reading Mode with rendered Markdown, and Source Mode.
+   - **`[[` Wiki-link Autocomplete** popover showing fuzzy note matches + heading `#` support.
+   - **Split Pane** toggle rendering 2 independent notes side-by-side.
+   - **Renaming/moving a note** automatically refactors every `[[Old Title]]` / `[[Old Path]]` across the vault and shows an Undo toast!
+   - **Right Inspector** with 4 pill tabs: `Backlinks` (Linked Mentions with snippet + Unlinked Mentions with one-click `Link` button + Outgoing Links), `Outline` (clickable heading TOC), `Graph` (mini SVG local 1–2 hop graph centered on active note with volt active ring), and `Agent` (recent MCP logs + Pending Edit banner for active note).
+Ensure everything compiles cleanly with zero TypeScript errors and all buttons perform real IndexedDB operations. You can hotlink images from the html

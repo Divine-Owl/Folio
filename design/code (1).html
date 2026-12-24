@@ -1,0 +1,540 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D0 — Vault Home / Pulse Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'emerald-vitality': '#2FB858',
+        'emerald-mid': '#62D46E',
+        'emerald-sage': '#B8D98C',
+        'emerald-mist': '#D8E2D8',
+        'emerald-deep': '#005320',
+        'solar-amber': '#FF7614',
+        'solar-glow': '#FFAC52',
+        'pearl-blue-mist': '#C7D4DF',
+        'pearl-warm-mist': '#E8E6E3',
+        'solar-deep': '#783200',
+        'rose-magenta': '#FF2E78',
+        'rose-mid': '#FF70A2',
+        'rose-mist': '#FFC2D6',
+        'rose-deep': '#90003D',
+        'volt': '#E2F51B',
+        'on-volt': '#1A1D00',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'light-canvas': '#EFEEEC',
+        'light-surface': '#FFFFFF',
+        'light-surface-recessed': '#F6F5F3',
+        'light-on-surface': '#18181A',
+        'light-on-surface-secondary': '#6C6C72',
+        'light-on-surface-muted': '#9A9AA1',
+        'light-primary': '#18181A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E4E2E4',
+        'light-on-primary-container': '#18181A',
+        'light-secondary': '#006E2C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E2D8',
+        'light-on-secondary-container': '#003914',
+        'light-tertiary': '#9D4400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-outline': '#9A9AA1',
+        'light-outline-variant': '#E4E2E4',
+        'dark-canvas': '#0D0E11',
+        'dark-surface': '#16171B',
+        'dark-surface-recessed': '#1E2025',
+        'dark-on-surface': '#F2F2F4',
+        'dark-on-surface-secondary': '#9B9CA3',
+        'dark-on-surface-muted': '#65666D',
+        'dark-primary': '#F2F2F4',
+        'dark-on-primary': '#0D0E11',
+        'dark-primary-container': '#303032',
+        'dark-on-primary-container': '#F2F2F4',
+        'dark-secondary': '#5DDF7A',
+        'dark-on-secondary': '#002108',
+        'dark-secondary-container': '#003914',
+        'dark-on-secondary-container': '#C6FFC7',
+        'dark-tertiary': '#FFB690',
+        'dark-on-tertiary': '#331100',
+        'dark-outline': '#65666D',
+        'dark-outline-variant': '#303032',
+      },
+      borderRadius: {
+        'xs': '8px',
+        'tile': '16px',
+        'tile-lg': '18px',
+        'pane': '26px',
+        'pane-lg': '28px',
+        'pill': '999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'bento-gap': '16px',
+        'bento-gap-lg': '20px',
+        'card-pad': '24px',
+        'sheet-pad': '32px',
+        'section-gap': '40px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'kpi': ['"Doto"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'code': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '300' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '300' }],
+        'kpi-xl': ['48px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'kpi-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'kpi-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.7px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-prose': ['15.5px', { lineHeight: '26.6px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'code-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'pill-hover': '140ms',
+        'pane-enter': '280ms',
+        'modal-exit': '180ms',
+        'mcp-pulse': '2400ms',
+      },
+      transitionDelay: {
+        'pill-hover': '0ms',
+        'pane-enter': '0ms',
+        'modal-exit': '0ms',
+        'mcp-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'pill-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'pane-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'modal-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'mcp-pulse': 'cubic-bezier(0.4, 0, 0.6, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    .card-emerald {
+      background: linear-gradient(145deg, #2FB858 0%, #62D46E 36%, #B8D98C 72%, #D8E2D8 100%);
+    }
+    .card-solar {
+      background: radial-gradient(circle at 18% 15%, #FF7614 0%, #FFAC52 28%, #C7D4DF 68%, #E8E6E3 100%);
+    }
+    .card-rose {
+      background: radial-gradient(circle at 75% 28%, #FF2E78 0%, #FF70A2 44%, #FFC2D6 100%);
+    }
+    .frosted-pill {
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+  </style>
+</head>
+<body class="bg-light-canvas text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full max-w-[1440px] mx-auto p-bento-gap flex flex-col gap-bento-gap" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Chrome Strip -->
+    <header class="flex items-center justify-between gap-bento-gap px-xs">
+      <div class="flex items-center gap-sm">
+        <button type="button" class="inline-flex items-center gap-sm rounded-pill bg-light-surface/80 px-bento-gap py-sm shadow-[0_4px_16px_rgba(18,18,20,0.04)] border border-light-surface/85 hover:bg-light-surface transition-colors duration-pill-hover">
+          <span class="w-2 h-2 rounded-pill bg-emerald-vitality"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Personal Vault</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-light-on-surface-secondary stroke-[1.5]"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-sm">
+        <!-- Quick Switcher Pill -->
+        <button data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" type="button" class="frosted-pill inline-flex items-center gap-md rounded-pill border border-light-surface/85 px-bento-gap py-sm shadow-[0_8px_24px_rgba(18,18,20,0.05)] hover:bg-light-surface transition-colors duration-pill-hover">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-light-on-surface-secondary stroke-[1.5]"></i>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-secondary pr-bento-gap">Search or jump…</span>
+          <span data-design-text-token="label-sm" class="font-code text-label-sm rounded-pill bg-light-surface-recessed px-sm py-xs text-light-on-surface-secondary">Ctrl+O</span>
+        </button>
+
+        <!-- Sync Pill -->
+        <button data-component-id="button-sync-pill" data-component-type="button" data-component-variant="with-icon" type="button" class="frosted-pill inline-flex items-center gap-sm rounded-pill border border-light-surface/85 px-bento-gap py-sm shadow-[0_8px_24px_rgba(18,18,20,0.04)] hover:bg-light-surface transition-colors duration-pill-hover">
+          <span class="w-2 h-2 rounded-pill bg-emerald-vitality"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Synced</span>
+        </button>
+
+        <button type="button" aria-label="Settings" class="frosted-pill inline-flex items-center justify-center w-9 h-9 rounded-pill border border-light-surface/85 text-light-on-surface-secondary hover:text-light-on-surface transition-colors duration-pill-hover">
+          <i data-lucide="settings" class="w-4 h-4 stroke-[1.5]"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace Row: Slim Icon Rail + Dashboard Canvas -->
+    <div class="flex-1 flex gap-bento-gap">
+
+      <!-- Slim Collapsed Icon Rail -->
+      <aside aria-label="Workspace navigation" class="w-14 shrink-0 bg-light-surface rounded-pane py-bento-gap flex flex-col items-center justify-between shadow-[0_10px_32px_rgba(18,18,20,0.04)] border border-light-surface/80">
+        <nav class="flex flex-col items-center gap-sm">
+          <button type="button" aria-label="Home" class="w-10 h-10 rounded-pill bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+            <i data-lucide="home" class="w-4 h-4 stroke-[1.5]"></i>
+          </button>
+          <button type="button" aria-label="Editor" class="w-10 h-10 rounded-pill text-light-on-surface-secondary hover:bg-light-surface-recessed hover:text-light-on-surface flex items-center justify-center transition-colors duration-pill-hover">
+            <i data-lucide="file-text" class="w-4 h-4 stroke-[1.5]"></i>
+          </button>
+          <button type="button" aria-label="Search" class="w-10 h-10 rounded-pill text-light-on-surface-secondary hover:bg-light-surface-recessed hover:text-light-on-surface flex items-center justify-center transition-colors duration-pill-hover">
+            <i data-lucide="search" class="w-4 h-4 stroke-[1.5]"></i>
+          </button>
+          <button type="button" aria-label="Daily Notes" class="w-10 h-10 rounded-pill text-light-on-surface-secondary hover:bg-light-surface-recessed hover:text-light-on-surface flex items-center justify-center transition-colors duration-pill-hover">
+            <i data-lucide="calendar" class="w-4 h-4 stroke-[1.5]"></i>
+          </button>
+          <button type="button" aria-label="Tasks" class="w-10 h-10 rounded-pill text-light-on-surface-secondary hover:bg-light-surface-recessed hover:text-light-on-surface flex items-center justify-center transition-colors duration-pill-hover">
+            <i data-lucide="check-square" class="w-4 h-4 stroke-[1.5]"></i>
+          </button>
+          <button type="button" aria-label="Databases" class="w-10 h-10 rounded-pill text-light-on-surface-secondary hover:bg-light-surface-recessed hover:text-light-on-surface flex items-center justify-center transition-colors duration-pill-hover">
+            <i data-lucide="table-2" class="w-4 h-4 stroke-[1.5]"></i>
+          </button>
+          <button type="button" aria-label="Graph" class="w-10 h-10 rounded-pill text-light-on-surface-secondary hover:bg-light-surface-recessed hover:text-light-on-surface flex items-center justify-center transition-colors duration-pill-hover">
+            <i data-lucide="git-fork" class="w-4 h-4 stroke-[1.5]"></i>
+          </button>
+        </nav>
+
+        <button type="button" aria-label="Rail Settings" class="w-10 h-10 rounded-pill text-light-on-surface-secondary hover:bg-light-surface-recessed hover:text-light-on-surface flex items-center justify-center transition-colors duration-pill-hover">
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 stroke-[1.5]"></i>
+        </button>
+      </aside>
+
+      <!-- Main Bento Dashboard -->
+      <main class="flex-1 flex flex-col gap-bento-gap">
+
+        <!-- Editorial Header + KPIs + 30-day Dotted Timeline -->
+        <section class="flex flex-col gap-md px-sm pt-xs">
+          <div class="flex items-end justify-between gap-bento-gap-lg">
+            <div>
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface text-balance">Good evening, Alex</h1>
+            </div>
+
+            <!-- 3 Minimalist Dot-Matrix KPI Counters + 30-day Dotted Timeline -->
+            <div class="flex flex-col items-end gap-sm">
+              <div class="flex items-center gap-section-gap">
+                <div class="flex items-baseline gap-sm">
+                  <span data-design-text-token="kpi-md" class="font-kpi text-kpi-md text-light-on-surface tabular-nums">142</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface/80">Notes</span>
+                </div>
+                <div class="flex items-baseline gap-sm">
+                  <span data-design-text-token="kpi-md" class="font-kpi text-kpi-md text-light-on-surface tabular-nums">28</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface/80">Linked today</span>
+                </div>
+                <div class="flex items-baseline gap-sm">
+                  <span data-design-text-token="kpi-md" class="font-kpi text-kpi-md text-light-on-surface tabular-nums">3</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface/80">Pending edits</span>
+                </div>
+              </div>
+
+              <!-- Dotted horizontal 30-day activity timeline -->
+              <div class="flex items-center gap-xs" aria-label="30-day activity timeline">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface/80 mr-xs">30d</span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-light-on-surface/20"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-light-on-surface/40"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality/60"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-light-on-surface/20"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality/70"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-light-on-surface/30"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-light-on-surface/20"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-solar-amber/70"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-light-on-surface/30"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality/80"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-light-on-surface/20"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-solar-amber"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality/70"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-light-on-surface/20"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-rose-magenta/80"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality/80"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-solar-amber"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-1.5 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-2 h-2 rounded-pill bg-volt ring-2 ring-light-on-surface/20" title="Today"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Centered Frosted Floating Pill -->
+          <div class="flex justify-center">
+            <div class="frosted-pill inline-flex items-center gap-md rounded-pill border border-light-surface/85 px-bento-gap py-sm shadow-[0_8px_24px_rgba(18,18,20,0.05)]">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">↗ Writing streak +4.2k words last 7 days</span>
+              <div class="flex items-end gap-xs h-4" aria-hidden="true">
+                <span class="w-1.5 h-2 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-3 rounded-pill bg-emerald-mid"></span>
+                <span class="w-1.5 h-2.5 rounded-pill bg-solar-amber"></span>
+                <span class="w-1.5 h-3.5 rounded-pill bg-solar-glow"></span>
+                <span class="w-1.5 h-4 rounded-pill bg-rose-magenta"></span>
+                <span class="w-1.5 h-3 rounded-pill bg-emerald-vitality"></span>
+                <span class="w-1.5 h-4 rounded-pill bg-volt ring-1 ring-light-on-surface/20"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Upper Asymmetric Bento Grid (3 Columns) -->
+        <section class="grid grid-cols-12 gap-bento-gap items-stretch">
+
+          <!-- 1. Large Left Card (Emerald Vitality): Vault Health -->
+          <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="col-span-4 card-emerald rounded-pane-lg p-card-pad shadow-[0_10px_32px_rgba(18,18,20,0.05)] border border-light-surface/80 flex flex-col justify-between min-h-[300px]">
+            <header class="flex items-start justify-between">
+              <div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Vault Health</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface/85 mt-xs">All synced</p>
+              </div>
+              <button type="button" aria-label="Vault health details" class="w-9 h-9 rounded-pill bg-light-surface/75 backdrop-blur-md flex items-center justify-center text-light-on-surface hover:bg-light-surface transition-colors duration-pill-hover">
+                <i data-lucide="arrow-up-right" class="w-4 h-4 stroke-[1.5]"></i>
+              </button>
+            </header>
+
+            <div class="my-bento-gap">
+              <div class="flex items-center gap-sm">
+                <span data-design-text-token="kpi-xl" class="font-kpi text-kpi-xl text-light-on-surface tabular-nums">94</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface/85">/ 100 index score</span>
+              </div>
+            </div>
+
+            <!-- Dot-matrix bar histogram across bottom -->
+            <div class="flex items-end justify-between gap-xs h-12 pt-sm" aria-label="Vault health histogram">
+              <span class="w-2 h-5 rounded-pill bg-light-on-surface/25"></span>
+              <span class="w-2 h-7 rounded-pill bg-light-on-surface/35"></span>
+              <span class="w-2 h-6 rounded-pill bg-light-on-surface/30"></span>
+              <span class="w-2 h-9 rounded-pill bg-light-on-surface/50"></span>
+              <span class="w-2 h-8 rounded-pill bg-light-on-surface/45"></span>
+              <span class="w-2 h-10 rounded-pill bg-light-on-surface/65"></span>
+              <span class="w-2 h-7 rounded-pill bg-light-on-surface/40"></span>
+              <span class="w-2 h-11 rounded-pill bg-light-on-surface/75"></span>
+              <span class="w-2 h-9 rounded-pill bg-light-on-surface/60"></span>
+              <span class="w-2 h-12 rounded-pill bg-light-on-surface/85"></span>
+              <span class="w-2 h-10 rounded-pill bg-light-on-surface/70"></span>
+              <span class="w-2 h-12 rounded-pill bg-light-on-surface"></span>
+            </div>
+          </article>
+
+          <!-- 2. Large Center Card (Solar Amber Mist): Daily Focus -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-5 card-solar rounded-pane-lg p-card-pad shadow-[0_10px_32px_rgba(18,18,20,0.05)] border border-light-surface/80 flex flex-col justify-between min-h-[300px]">
+            <header class="flex items-start justify-between">
+              <div class="flex items-center gap-md">
+                <span data-design-text-token="kpi-xl" class="font-kpi text-kpi-xl text-light-on-surface tabular-nums">23</span>
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Daily Focus</h2>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface/85">Wednesday, Dec 23</p>
+                </div>
+              </div>
+              <button type="button" aria-label="Add focus task" class="w-9 h-9 rounded-pill bg-light-surface/75 backdrop-blur-md flex items-center justify-center text-light-on-surface hover:bg-light-surface transition-colors duration-pill-hover">
+                <i data-lucide="plus" class="w-4 h-4 stroke-[1.5]"></i>
+              </button>
+            </header>
+
+            <!-- 3 Clean Translucent Task Rows -->
+            <div class="flex flex-col gap-sm my-md">
+              <div class="flex items-center justify-between rounded-tile bg-light-surface/65 backdrop-blur-md px-bento-gap py-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="w-4 h-4 rounded-pill bg-light-primary flex items-center justify-center text-light-on-primary">
+                    <i data-lucide="check" class="w-2.5 h-2.5 stroke-[2]"></i>
+                  </span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface line-through opacity-75">Finalize Launch Plan architecture</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface/80">Done</span>
+              </div>
+
+              <div class="flex items-center justify-between rounded-tile bg-light-surface/75 backdrop-blur-md px-bento-gap py-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="w-4 h-4 rounded-pill border border-light-on-surface/40 bg-light-surface/50"></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Review Sync Architecture conflict notes</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-pill bg-light-surface/80 px-sm py-xs text-light-on-surface">Today</span>
+              </div>
+
+              <div class="flex items-center justify-between rounded-tile bg-light-surface/75 backdrop-blur-md px-bento-gap py-sm">
+                <div class="flex items-center gap-sm">
+                  <span class="w-4 h-4 rounded-pill border border-light-on-surface/40 bg-light-surface/50"></span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Approve Claude Code MCP pull diff</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-pill bg-light-surface/80 px-sm py-xs text-light-on-surface">4:00 PM</span>
+              </div>
+            </div>
+
+            <!-- Subtle Horizontal Tick Ruler at Bottom -->
+            <div class="flex items-center justify-between border-t border-dotted border-light-on-surface/35 pt-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">9 AM</span>
+              <span class="w-px h-2 bg-light-on-surface/30"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">12 PM</span>
+              <span class="w-px h-2 bg-light-on-surface/30"></span>
+              <span class="inline-flex items-center gap-xs">
+                <span class="w-2 h-2 rounded-pill bg-volt ring-1 ring-light-on-surface/20"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Now</span>
+              </span>
+              <span class="w-px h-2 bg-light-on-surface/30"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">6 PM</span>
+            </div>
+          </article>
+
+          <!-- 3. Tall Right Stack (2 cards) -->
+          <div class="col-span-3 flex flex-col gap-bento-gap">
+            <!-- White Card: Import Notes -->
+            <article class="flex-1 bg-light-surface rounded-pane-lg p-card-pad shadow-[0_10px_32px_rgba(18,18,20,0.04)] border border-light-surface/80 flex flex-col justify-between">
+              <header class="flex items-start justify-between">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Import Notes</h2>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-secondary mt-xs">Existing Vault · 142 files</p>
+                </div>
+                <button type="button" aria-label="Import notes" class="w-9 h-9 rounded-pill bg-light-surface-recessed flex items-center justify-center text-light-on-surface hover:bg-light-primary-container transition-colors duration-pill-hover">
+                  <i data-lucide="plus" class="w-4 h-4 stroke-[1.5]"></i>
+                </button>
+              </header>
+
+              <!-- Stacked white paper sheets illustration -->
+              <div class="flex items-center justify-center pt-md" aria-hidden="true">
+                <div class="relative w-32 h-14 flex items-center justify-center">
+                  <div class="absolute w-24 h-11 rounded-tile bg-light-surface-recessed border border-light-outline-variant -rotate-6 -translate-x-2"></div>
+                  <div class="absolute w-24 h-11 rounded-tile bg-light-surface border border-light-outline-variant rotate-3 translate-x-2 shadow-sm"></div>
+                  <div class="relative w-24 h-11 rounded-tile bg-light-surface border border-light-outline-variant shadow-[0_4px_12px_rgba(18,18,20,0.05)] flex items-center justify-center gap-xs">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5 text-light-on-surface-secondary stroke-[1.5]"></i>
+                    <span data-design-text-token="label-sm" class="font-code text-label-sm text-light-on-surface">.md</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Rose-Magenta Pulse Card: Local MCP Bridge -->
+            <article data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="flex-1 card-rose rounded-pane-lg p-card-pad shadow-[0_10px_32px_rgba(18,18,20,0.05)] border border-light-surface/80 flex flex-col justify-between">
+              <header class="flex items-start justify-between">
+                <div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Local MCP Bridge</h2>
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mt-xs">2 Agents Active</p>
+                </div>
+                <button type="button" aria-label="Toggle MCP bridge" class="w-9 h-9 rounded-pill bg-light-surface/75 backdrop-blur-md flex items-center justify-center text-light-on-surface hover:bg-light-surface transition-colors duration-pill-hover">
+                  <i data-lucide="plus" class="w-4 h-4 stroke-[1.5]"></i>
+                </button>
+              </header>
+
+              <div class="flex items-center justify-between pt-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm rounded-pill bg-light-surface/80 px-md py-xs text-light-on-surface">Claude Code · Cursor</span>
+                <!-- Concentric ripple circles + acid-volt center dot -->
+                <div class="relative w-12 h-12 flex items-center justify-center" aria-hidden="true">
+                  <span class="absolute inset-0 rounded-pill border border-light-surface/45"></span>
+                  <span class="absolute inset-2 rounded-pill border border-light-surface/70"></span>
+                  <span class="w-3 h-3 rounded-pill bg-volt shadow-sm"></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Bottom Row: 3 Clean White Rounded Cards -->
+        <section class="grid grid-cols-12 gap-bento-gap items-stretch">
+
+          <!-- Recent Notes -->
+          <article class="col-span-5 bg-light-surface rounded-pane-lg p-card-pad shadow-[0_10px_32px_rgba(18,18,20,0.04)] border border-light-surface/80 flex flex-col justify-between gap-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recent Notes</h2>
+              <button type="button" class="rounded-pill bg-light-surface-recessed px-md py-xs hover:bg-light-primary-container transition-colors duration-pill-hover">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">See All</span>
+              </button>
+            </header>
+
+            <div class="grid grid-cols-2 gap-md">
+              <div class="rounded-tile bg-light-surface-recessed p-bento-gap flex flex-col justify-between gap-sm">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary">Projects / Alpha</span>
+                  <h3 data-design-text-token="body-md" class="font-title text-body-md font-medium text-light-on-surface mt-xs">Launch Plan</h3>
+                </div>
+                <svg class="w-full h-5" viewBox="0 0 120 20" fill="none" aria-hidden="true">
+                  <path d="M2 16 C22 14, 34 6, 52 9 C70 12, 86 4, 118 5" stroke="#2FB858" stroke-width="1.75" stroke-linecap="round"></path>
+                </svg>
+              </div>
+
+              <div class="rounded-tile bg-light-surface-recessed p-bento-gap flex flex-col justify-between gap-sm">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary">Architecture</span>
+                  <h3 data-design-text-token="body-md" class="font-title text-body-md font-medium text-light-on-surface mt-xs">Sync Architecture</h3>
+                </div>
+                <svg class="w-full h-5" viewBox="0 0 120 20" fill="none" aria-hidden="true">
+                  <path d="M2 14 C25 10, 45 15, 65 8 C85 3, 100 10, 118 4" stroke="#FF7614" stroke-width="1.75" stroke-linecap="round"></path>
+                </svg>
+              </div>
+            </div>
+          </article>
+
+          <!-- Open Tasks -->
+          <article class="col-span-3 bg-light-surface rounded-pane-lg p-card-pad shadow-[0_10px_32px_rgba(18,18,20,0.04)] border border-light-surface/80 flex flex-col justify-between gap-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Open Tasks</h2>
+              <button type="button" class="rounded-pill bg-light-surface-recessed px-md py-xs hover:bg-light-primary-container transition-colors duration-pill-hover">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">See All</span>
+              </button>
+            </header>
+
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="kpi-xl" class="font-kpi text-kpi-xl text-light-on-surface tabular-nums">12</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-secondary">due this week</span>
+            </div>
+
+            <!-- Mini tick bar -->
+            <div class="flex items-center gap-xs" aria-label="Task completion progress">
+              <span class="h-2 flex-1 rounded-pill bg-emerald-vitality"></span>
+              <span class="h-2 flex-1 rounded-pill bg-emerald-vitality"></span>
+              <span class="h-2 flex-1 rounded-pill bg-emerald-vitality"></span>
+              <span class="h-2 flex-1 rounded-pill bg-light-surface-recessed"></span>
+              <span class="h-2 flex-1 rounded-pill bg-light-surface-recessed"></span>
+            </div>
+          </article>
+
+          <!-- Google Drive Sync -->
+          <article class="col-span-4 bg-light-surface rounded-pane-lg p-card-pad shadow-[0_10px_32px_rgba(18,18,20,0.04)] border border-light-surface/80 flex flex-col justify-between gap-md">
+            <header class="flex items-center justify-between">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Google Drive Sync</h2>
+              <button type="button" aria-label="Refresh Drive sync" class="w-9 h-9 rounded-pill bg-light-surface-recessed flex items-center justify-center text-light-on-surface hover:bg-light-primary-container transition-colors duration-pill-hover">
+                <i data-lucide="refresh-cw" class="w-4 h-4 stroke-[1.5]"></i>
+              </button>
+            </header>
+
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-code text-label-md rounded-pill bg-light-secondary-container text-light-on-secondary-container px-bento-gap py-xs">appDataFolder · 14 MB</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-secondary">Synced 2m ago</span>
+            </div>
+
+            <div class="flex items-center justify-between pt-xs border-t border-light-outline-variant/60">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-secondary">End-to-end encrypted vault</span>
+              <button type="button" class="rounded-pill bg-light-surface-recessed px-md py-xs hover:bg-light-primary-container transition-colors duration-pill-hover">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">See All</span>
+              </button>
+            </div>
+          </article>
+
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

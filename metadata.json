@@ -1,0 +1,6 @@
+{
+  "name": "Lumina Vault",
+  "description": "Local-first Markdown knowledge workspace with CodeMirror 6, IndexedDB storage, wiki-links, knowledge graph, kanban databases, and MCP diff review.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
